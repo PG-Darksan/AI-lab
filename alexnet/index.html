@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlexNetとは？ 深い CNN と GPU で、画像認識を大きく前進させた｜AIラボ</title>
+<meta name="description" content="5つの畳み込み層と3つの全結合層に、ReLU・ドロップアウト・GPU を組み合わせ、2012年の大会で大差で優勝した CNN。名前の由来、式の意味、計算の例を、約3分の動画で図解。">
+<link rel="canonical" href="https://ai-lab.hisator-notebook.com/alexnet/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#0b1222">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="AIラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AlexNetとは？ 深い CNN と GPU で、画像認識を大きく前進させた｜AIラボ">
+<meta property="og:description" content="5つの畳み込み層と3つの全結合層に、ReLU・ドロップアウト・GPU を組み合わせ、2012年の大会で大差で優勝した CNN。名前の由来、式の意味、計算の例を、約3分の動画で図解。">
+<meta property="og:url" content="https://ai-lab.hisator-notebook.com/alexnet/">
+<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/alexnet.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/alexnet.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AlexNet：深い CNN と GPU で、画像認識を大きく前進させた", "description": "5つの畳み込み層と3つの全結合層に、ReLU・ドロップアウト・GPU を組み合わせ、2012年の大会で大差で優勝した CNN。名前の由来、式の意味、計算の例を、約3分の動画で図解。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/alexnet.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M45S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/alexnet.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=0"}, {"@type": "Clip", "name": "名前の由来と言葉", "startOffset": 8, "endOffset": 31, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=8"}, {"@type": "Clip", "name": "2012年、誤りが大きく減った", "startOffset": 31, "endOffset": 53, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=31"}, {"@type": "Clip", "name": "5つの畳み込みと、3つの全結合", "startOffset": 53, "endOffset": 78, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=53"}, {"@type": "Clip", "name": "深く学習させるための工夫", "startOffset": 78, "endOffset": 106, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=78"}, {"@type": "Clip", "name": "例題", "startOffset": 106, "endOffset": 134, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=106"}, {"@type": "Clip", "name": "まとめ", "startOffset": 134, "endOffset": 159, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=134"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "AlexNet", "item": "https://ai-lab.hisator-notebook.com/alexnet/"}]}]</script>
+</head>
+<body style="--accent:#60a5fa">
+<header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">AI の技術を、図と計算で</span></header>
+<main>
+<nav class="crumbs" aria-label="パンくずリスト"><a href="../">動画一覧</a><span>›</span>ニューラルネットワーク</nav>
+<h1 class="vt">AlexNet<span>深い CNN と GPU で、画像認識を大きく前進させた</span></h1>
+<div class="player"><video id="v" controls preload="metadata" playsinline width="1920" height="1080" poster="../thumbs/alexnet.jpg"><source src="../videos/alexnet.mp4" type="video/mp4"></video></div>
+<p class="meta">2:44 · 音声つき · 字幕は動画に表示</p>
+<section><h2>動画の流れ</h2><ol class="chapters"><li><button type="button" data-t="0.0"><span class="time">0:00</span>はじめに</button></li><li><button type="button" data-t="8.5"><span class="time">0:08</span>名前の由来と言葉</button></li><li><button type="button" data-t="31.8"><span class="time">0:31</span>2012年、誤りが大きく減った</button></li><li><button type="button" data-t="53.6"><span class="time">0:53</span>5つの畳み込みと、3つの全結合</button></li><li><button type="button" data-t="78.7"><span class="time">1:18</span>深く学習させるための工夫</button></li><li><button type="button" data-t="106.5"><span class="time">1:46</span>例題</button></li><li><button type="button" data-t="134.6"><span class="time">2:14</span>まとめ</button></li></ol></section>
+<section><h2>ひとことで</h2><p class="lead">5つの畳み込み層と3つの全結合層に、ReLU・ドロップアウト・GPU を組み合わせ、2012年の大会で大差で優勝した CNN</p><div class="formula"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">畳み込み</span><span class="mord"> </span></span><span class="mord">5</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">層</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">全結合</span><span class="mord"> </span></span><span class="mord">3</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">層</span></span></span></span></span></span></div></section>
+<section><h2>名前と言葉</h2><dl class="words"><div class="word"><dt>AlexNet</dt><dd><span class="en">AlexNet</span><strong>2012年の画像認識の大会で優勝した CNN</strong><span class="note">名前は、開発者のアレックス・クリジェフスキーから。トロント大学で、サツケバー、ヒントンと作った</span></dd></div><div class="word"><dt>ドロップアウト</dt><dd><span class="en">dropout</span><strong>学習中に、ニューロンをランダムに休ませる方法</strong><span class="note">一部に頼りすぎるのを防ぎ、過学習を抑える</span></dd></div></dl></section>
+<section><h2>例題</h2><p class="q">最初の層は、11×11 で色が3つ（RGB）のフィルターが 96枚。バイアスも含めた重みの数は、いくつか</p><ol class="steps"><li class=""><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">11</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">11</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">363</span></span></span></span></span></li><li class=""><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">363</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">96</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">34848</span></span></span></span></span></li><li class="ans"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">34848</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">96</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">34944</span></span></span></span></span></li></ol></section>
+<section><h2>覚えておく点</h2><ul class="points"><li>ReLU・ドロップアウト・データの水増しは、いまも定番の工夫</li><li>いまの CNN は、小さな 3×3 のフィルターを深く重ねるのが主流</li></ul></section>
+<nav class="pager"><a class="prev" href="../pooling/"><span>← 前の動画</span>プーリング</a><a class="next" href="../resnet/"><span>次の動画 →</span>残差接続</a></nav>
+<aside class="site-ad" aria-label="広告">
+<a class="site-ad-card" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+<img class="site-ad-icon" src="../assets/hisator-icon.png" width="36" height="36" alt="" loading="lazy" decoding="async">
+<div class="site-ad-body"><div class="site-ad-top"><span class="site-ad-badge">PR</span><strong>HisatorNotebook</strong></div><p class="site-ad-desc">論文や技術書の内容を、図とメモでまとめるノートアプリ</p></div>
+<span class="site-ad-cta">公式サイト ↗</span>
+</a>
+</aside>
+</main>
+<footer class="site-footer"><span>© 2026 AIラボ</span> · <a class="site-footer-ad" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

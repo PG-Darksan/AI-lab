@@ -1,9 +1,11 @@
 # AIラボ
 
-機械学習の手法を、図と計算で解説する動画のサイト。
+AI の技術を、図と計算で解説する動画のサイト。
 
 - 公開先: https://ai-lab.hisator-notebook.com/
-- 内容: 最適化手法（SGD、モーメンタム、ネステロフ、AdaGrad、RMSprop、Adam、AdamW、学習率スケジュール）の解説動画 8 本
+- 内容: 解説動画 22 本
+  - ニューラルネットワーク 14 本（ニューラルネットワーク、活性化関数、ソフトマックス、誤差逆伝播法、CNN、プーリング、AlexNet、残差接続、RNN、LSTM、GRU、ゲート機構、Attention、Transformer）
+  - 最適化手法 8 本（SGD、モーメンタム、ネステロフ、AdaGrad、RMSprop、Adam、AdamW、学習率スケジュール）
 
 ## 構成
 
