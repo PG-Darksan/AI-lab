@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIラボ｜機械学習の最適化手法を図で解説する動画</title>
+<meta name="description" content="SGD から Adam、AdamW、学習率スケジュールまで。機械学習の最適化手法を、名前の由来・式の意味・計算の例の順に、図で解説する動画集。">
+<link rel="canonical" href="https://ai-lab.hisator-notebook.com/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0b1222">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIラボ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="AIラボ｜機械学習の最適化手法を図で解説する動画">
+<meta property="og:description" content="SGD から Adam、AdamW、学習率スケジュールまで。機械学習の最適化手法を、名前の由来・式の意味・計算の例の順に、図で解説する動画集。">
+<meta property="og:url" content="https://ai-lab.hisator-notebook.com/">
+<meta property="og:image" content="https://ai-lab.hisator-notebook.com/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./assets/katex/katex.min.css">
+<link rel="stylesheet" href="./assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "最適化手法の解説動画", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ai-lab.hisator-notebook.com/sgd/", "name": "SGD：確率的勾配降下法で、誤差の坂を少しずつ下る"}, {"@type": "ListItem", "position": 2, "url": "https://ai-lab.hisator-notebook.com/momentum/", "name": "モーメンタム：勢いをつけて、細長い谷をまっすぐ進む"}, {"@type": "ListItem", "position": 3, "url": "https://ai-lab.hisator-notebook.com/nesterov/", "name": "ネステロフの加速勾配：一歩先を見てから、ブレーキをかける"}, {"@type": "ListItem", "position": 4, "url": "https://ai-lab.hisator-notebook.com/adagrad/", "name": "AdaGrad：よく動いた向きほど、歩幅を小さくする"}, {"@type": "ListItem", "position": 5, "url": "https://ai-lab.hisator-notebook.com/rmsprop/", "name": "RMSprop：最近の勾配の大きさで、歩幅をそろえる"}, {"@type": "ListItem", "position": 6, "url": "https://ai-lab.hisator-notebook.com/adam/", "name": "Adam：勢いと歩幅の調整を、ひとつにまとめた最適化手法"}, {"@type": "ListItem", "position": 7, "url": "https://ai-lab.hisator-notebook.com/adamw/", "name": "AdamW：重み減衰を切り離して、Adam の弱点を直す"}, {"@type": "ListItem", "position": 8, "url": "https://ai-lab.hisator-notebook.com/lr-schedule/", "name": "学習率スケジュール：ウォームアップで始め、コサインで下げる"}]}</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の手法を、図と計算で</span></header>
+<main>
+<section class="hero"><h1>最適化手法を、<br>図と計算で</h1><p>SGD から Adam、AdamW、学習率スケジュールまで。機械学習の最適化手法を、名前の由来・式の意味・計算の例の順に、図で解説する動画集。</p></section>
+<section><h2>最適化手法（全8本）</h2><p class="note">上から順に見ると、前の手法の弱点を次の手法がどう直したかがわかる。</p><ol class="cards"><li><a class="card" href="./sgd/" style="--accent:#22d3ee"><span class="thumb"><img src="./thumbs/sgd-640.jpg" width="640" height="360" alt="" loading="eager" decoding="async"><span class="dur">2:15</span></span><span class="body"><span class="no">01</span><strong>SGD</strong><span class="sub">確率的勾配降下法で、誤差の坂を少しずつ下る</span></span></a></li><li><a class="card" href="./momentum/" style="--accent:#fb923c"><span class="thumb"><img src="./thumbs/momentum-640.jpg" width="640" height="360" alt="" loading="eager" decoding="async"><span class="dur">2:06</span></span><span class="body"><span class="no">02</span><strong>モーメンタム</strong><span class="sub">勢いをつけて、細長い谷をまっすぐ進む</span></span></a></li><li><a class="card" href="./nesterov/" style="--accent:#c084fc"><span class="thumb"><img src="./thumbs/nesterov-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:04</span></span><span class="body"><span class="no">03</span><strong>ネステロフの加速勾配</strong><span class="sub">一歩先を見てから、ブレーキをかける</span></span></a></li><li><a class="card" href="./adagrad/" style="--accent:#bef264"><span class="thumb"><img src="./thumbs/adagrad-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:00</span></span><span class="body"><span class="no">04</span><strong>AdaGrad</strong><span class="sub">よく動いた向きほど、歩幅を小さくする</span></span></a></li><li><a class="card" href="./rmsprop/" style="--accent:#60a5fa"><span class="thumb"><img src="./thumbs/rmsprop-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:08</span></span><span class="body"><span class="no">05</span><strong>RMSprop</strong><span class="sub">最近の勾配の大きさで、歩幅をそろえる</span></span></a></li><li><a class="card" href="./adam/" style="--accent:#fbbf24"><span class="thumb"><img src="./thumbs/adam-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:20</span></span><span class="body"><span class="no">06</span><strong>Adam</strong><span class="sub">勢いと歩幅の調整を、ひとつにまとめた最適化手法</span></span></a></li><li><a class="card" href="./adamw/" style="--accent:#fb7185"><span class="thumb"><img src="./thumbs/adamw-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:04</span></span><span class="body"><span class="no">07</span><strong>AdamW</strong><span class="sub">重み減衰を切り離して、Adam の弱点を直す</span></span></a></li><li><a class="card" href="./lr-schedule/" style="--accent:#2dd4bf"><span class="thumb"><img src="./thumbs/lr-schedule-640.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"><span class="dur">2:08</span></span><span class="body"><span class="no">08</span><strong>学習率スケジュール</strong><span class="sub">ウォームアップで始め、コサインで下げる</span></span></a></li></ol></section>
+<section><h2>手法のつながり</h2><ul class="rel"><li><a href="./sgd/">SGD</a><span>基本の形。勾配の逆向きに、学習率の分だけ進む</span></li><li><a href="./momentum/">モーメンタム・ネステロフ</a><span>前の動きを勢いとして足し、細長い谷を速く進む</span></li><li><a href="./adagrad/">AdaGrad・RMSprop</a><span>向きごとに歩幅を変え、急な向きの揺れをおさえる</span></li><li><a href="./adam/">Adam</a><span>勢いと歩幅の調整を合わせた、いちばんの定番</span></li><li><a href="./adamw/">AdamW</a><span>Adam の重み減衰を切り離し、狙いどおりに効かせる</span></li><li><a href="./lr-schedule/">学習率スケジュール</a><span>学習率そのものを、学習の進み具合で変える</span></li></ul></section>
+<aside class="site-ad" aria-label="広告">
+<a class="site-ad-card" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+<img class="site-ad-icon" src="./assets/hisator-icon.png" width="36" height="36" alt="" loading="lazy" decoding="async">
+<div class="site-ad-body"><div class="site-ad-top"><span class="site-ad-badge">PR</span><strong>HisatorNotebook</strong></div><p class="site-ad-desc">論文や技術書の内容を、図とメモでまとめるノートアプリ</p></div>
+<span class="site-ad-cta">公式サイト ↗</span>
+</a>
+</aside>
+</main>
+<footer class="site-footer"><span>© 2026 AIラボ</span> · <a class="site-footer-ad" href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a></footer>
+</body>
+</html>

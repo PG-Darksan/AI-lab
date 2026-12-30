@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-lab.hisator-notebook.com/sitemap.xml
