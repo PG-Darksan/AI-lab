@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RLHF と DPOとは？ 人の好みから、言語モデルを調整する｜AIラボ</title>
 <meta name="description" content="人の比較データで方策を調整する手法。DPO は RLHF を1つの分類損失にまとめる。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/rlhf-dpo/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/rlhf-dpo/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="RLHF と DPOとは？ 人の好みから、言語モデルを調整する｜AIラボ">
 <meta property="og:description" content="人の比較データで方策を調整する手法。DPO は RLHF を1つの分類損失にまとめる。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/rlhf-dpo/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/rlhf-dpo.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/rlhf-dpo/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/rlhf-dpo.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/rlhf-dpo.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/rlhf-dpo.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "RLHF と DPO：人の好みから、言語モデルを調整する", "description": "人の比較データで方策を調整する手法。DPO は RLHF を1つの分類損失にまとめる。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/rlhf-dpo.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M53S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/rlhf-dpo.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=0"}, {"@type": "Clip", "name": "報酬モデル：Bradley–Terry", "startOffset": 7, "endOffset": 38, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=7"}, {"@type": "Clip", "name": "KL 正則化つきの強化学習（PPO）", "startOffset": 38, "endOffset": 77, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=38"}, {"@type": "Clip", "name": "DPO：報酬モデルを消去する", "startOffset": 77, "endOffset": 108, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=77"}, {"@type": "Clip", "name": "例題", "startOffset": 108, "endOffset": 139, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=108"}, {"@type": "Clip", "name": "まとめ", "startOffset": 139, "endOffset": 168, "url": "https://ai-lab.hisator-notebook.com/rlhf-dpo/?t=139"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "RLHF と DPO", "item": "https://ai-lab.hisator-notebook.com/rlhf-dpo/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "RLHF と DPO：人の好みから、言語モデルを調整する", "description": "人の比較データで方策を調整する手法。DPO は RLHF を1つの分類損失にまとめる。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/rlhf-dpo.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M53S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/rlhf-dpo.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=0"}, {"@type": "Clip", "name": "報酬モデル：Bradley–Terry", "startOffset": 7, "endOffset": 38, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=7"}, {"@type": "Clip", "name": "KL 正則化つきの強化学習（PPO）", "startOffset": 38, "endOffset": 77, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=38"}, {"@type": "Clip", "name": "DPO：報酬モデルを消去する", "startOffset": 77, "endOffset": 108, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=77"}, {"@type": "Clip", "name": "例題", "startOffset": 108, "endOffset": 139, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=108"}, {"@type": "Clip", "name": "まとめ", "startOffset": 139, "endOffset": 168, "url": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/?t=139"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "RLHF と DPO", "item": "https://pg-darksan.github.io/AI-lab/rlhf-dpo/"}]}]</script>
 </head>
 <body style="--accent:#bef264" data-vid="rlhf-dpo" data-s="大規模言語モデル">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

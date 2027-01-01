@@ -6,7 +6,7 @@
 <title>Adamとは？ 一次と二次のモーメント推定に、バイアス補正を加える｜AIラボ</title>
 <meta name="description" content="勾配の一次・二次モーメントを指数移動平均で推定し、
 0 初期化の偏りを 1−β^t で補正して、その比で更新する手法。記法・導出・計算の例を、約2分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/adam/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/adam/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -16,18 +16,18 @@
 <meta property="og:title" content="Adamとは？ 一次と二次のモーメント推定に、バイアス補正を加える｜AIラボ">
 <meta property="og:description" content="勾配の一次・二次モーメントを指数移動平均で推定し、
 0 初期化の偏りを 1−β^t で補正して、その比で更新する手法。記法・導出・計算の例を、約2分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/adam/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/adam.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/adam/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/adam.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/adam.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/adam.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Adam：一次と二次のモーメント推定に、バイアス補正を加える", "description": "勾配の一次・二次モーメントを指数移動平均で推定し、\n0 初期化の偏りを 1−β^t で補正して、その比で更新する手法。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/adam.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M19S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/adam.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://ai-lab.hisator-notebook.com/adam/?t=0"}, {"@type": "Clip", "name": "2つのモーメントを推定する", "startOffset": 6, "endOffset": 33, "url": "https://ai-lab.hisator-notebook.com/adam/?t=6"}, {"@type": "Clip", "name": "バイアス補正の導出", "startOffset": 33, "endOffset": 59, "url": "https://ai-lab.hisator-notebook.com/adam/?t=33"}, {"@type": "Clip", "name": "既定値と、理論上の問題", "startOffset": 59, "endOffset": 84, "url": "https://ai-lab.hisator-notebook.com/adam/?t=59"}, {"@type": "Clip", "name": "例題", "startOffset": 84, "endOffset": 111, "url": "https://ai-lab.hisator-notebook.com/adam/?t=84"}, {"@type": "Clip", "name": "まとめ", "startOffset": 111, "endOffset": 134, "url": "https://ai-lab.hisator-notebook.com/adam/?t=111"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "Adam", "item": "https://ai-lab.hisator-notebook.com/adam/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "Adam：一次と二次のモーメント推定に、バイアス補正を加える", "description": "勾配の一次・二次モーメントを指数移動平均で推定し、\n0 初期化の偏りを 1−β^t で補正して、その比で更新する手法。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/adam.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M19S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/adam.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=0"}, {"@type": "Clip", "name": "2つのモーメントを推定する", "startOffset": 6, "endOffset": 33, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=6"}, {"@type": "Clip", "name": "バイアス補正の導出", "startOffset": 33, "endOffset": 59, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=33"}, {"@type": "Clip", "name": "既定値と、理論上の問題", "startOffset": 59, "endOffset": 84, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=59"}, {"@type": "Clip", "name": "例題", "startOffset": 84, "endOffset": 111, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=84"}, {"@type": "Clip", "name": "まとめ", "startOffset": 111, "endOffset": 134, "url": "https://pg-darksan.github.io/AI-lab/adam/?t=111"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "Adam", "item": "https://pg-darksan.github.io/AI-lab/adam/"}]}]</script>
 </head>
 <body style="--accent:#fbbf24" data-vid="adam" data-s="最適化手法">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

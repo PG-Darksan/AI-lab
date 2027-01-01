@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>線形回帰とは？ 正規方程式と、列空間への直交射影｜AIラボ</title>
 <meta name="description" content="残差の二乗和を最小にする線形モデル。解は正規方程式で与えられ、幾何的には目的変数を計画行列の列空間へ直交射影したもの。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/linear-regression/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/linear-regression/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="線形回帰とは？ 正規方程式と、列空間への直交射影｜AIラボ">
 <meta property="og:description" content="残差の二乗和を最小にする線形モデル。解は正規方程式で与えられ、幾何的には目的変数を計画行列の列空間へ直交射影したもの。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/linear-regression/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/linear-regression.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/linear-regression/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/linear-regression.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/linear-regression.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/linear-regression.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "線形回帰：正規方程式と、列空間への直交射影", "description": "残差の二乗和を最小にする線形モデル。解は正規方程式で与えられ、幾何的には目的変数を計画行列の列空間へ直交射影したもの。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/linear-regression.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M37S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/linear-regression.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=0"}, {"@type": "Clip", "name": "正規方程式の導出", "startOffset": 6, "endOffset": 33, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=6"}, {"@type": "Clip", "name": "幾何：列空間への直交射影", "startOffset": 33, "endOffset": 61, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=33"}, {"@type": "Clip", "name": "ガウス・マルコフの定理", "startOffset": 61, "endOffset": 91, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=61"}, {"@type": "Clip", "name": "例題", "startOffset": 91, "endOffset": 123, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=91"}, {"@type": "Clip", "name": "まとめ", "startOffset": 123, "endOffset": 152, "url": "https://ai-lab.hisator-notebook.com/linear-regression/?t=123"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "線形回帰", "item": "https://ai-lab.hisator-notebook.com/linear-regression/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "線形回帰：正規方程式と、列空間への直交射影", "description": "残差の二乗和を最小にする線形モデル。解は正規方程式で与えられ、幾何的には目的変数を計画行列の列空間へ直交射影したもの。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/linear-regression.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M37S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/linear-regression.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=0"}, {"@type": "Clip", "name": "正規方程式の導出", "startOffset": 6, "endOffset": 33, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=6"}, {"@type": "Clip", "name": "幾何：列空間への直交射影", "startOffset": 33, "endOffset": 61, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=33"}, {"@type": "Clip", "name": "ガウス・マルコフの定理", "startOffset": 61, "endOffset": 91, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=61"}, {"@type": "Clip", "name": "例題", "startOffset": 91, "endOffset": 123, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=91"}, {"@type": "Clip", "name": "まとめ", "startOffset": 123, "endOffset": 152, "url": "https://pg-darksan.github.io/AI-lab/linear-regression/?t=123"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "線形回帰", "item": "https://pg-darksan.github.io/AI-lab/linear-regression/"}]}]</script>
 </head>
 <body style="--accent:#60a5fa" data-vid="linear-regression" data-s="古典的な機械学習">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

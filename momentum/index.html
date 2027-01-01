@@ -6,7 +6,7 @@
 <title>モーメンタムとは？ 勾配の指数重みつき和で、条件数の壁を越える｜AIラボ</title>
 <meta name="description" content="過去の勾配の指数重みつき和を速度として使う手法。実効学習率は η/(1−β)。
 二次関数では、必要な反復を κ から √κ に比例する数へ減らす。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/momentum/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/momentum/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -16,18 +16,18 @@
 <meta property="og:title" content="モーメンタムとは？ 勾配の指数重みつき和で、条件数の壁を越える｜AIラボ">
 <meta property="og:description" content="過去の勾配の指数重みつき和を速度として使う手法。実効学習率は η/(1−β)。
 二次関数では、必要な反復を κ から √κ に比例する数へ減らす。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/momentum/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/momentum.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/momentum/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/momentum.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/momentum.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/momentum.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "モーメンタム：勾配の指数重みつき和で、条件数の壁を越える", "description": "過去の勾配の指数重みつき和を速度として使う手法。実効学習率は η/(1−β)。\n二次関数では、必要な反復を κ から √κ に比例する数へ減らす。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/momentum.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M30S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/momentum.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=0"}, {"@type": "Clip", "name": "重球法と、指数重みつき和としての見方", "startOffset": 7, "endOffset": 30, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=7"}, {"@type": "Clip", "name": "二次関数での解析：κ から √κ へ", "startOffset": 30, "endOffset": 59, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=30"}, {"@type": "Clip", "name": "一般の関数と、確率的勾配での注意", "startOffset": 59, "endOffset": 87, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=59"}, {"@type": "Clip", "name": "例題", "startOffset": 87, "endOffset": 116, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=87"}, {"@type": "Clip", "name": "まとめ", "startOffset": 116, "endOffset": 145, "url": "https://ai-lab.hisator-notebook.com/momentum/?t=116"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "モーメンタム", "item": "https://ai-lab.hisator-notebook.com/momentum/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "モーメンタム：勾配の指数重みつき和で、条件数の壁を越える", "description": "過去の勾配の指数重みつき和を速度として使う手法。実効学習率は η/(1−β)。\n二次関数では、必要な反復を κ から √κ に比例する数へ減らす。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/momentum.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M30S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/momentum.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=0"}, {"@type": "Clip", "name": "重球法と、指数重みつき和としての見方", "startOffset": 7, "endOffset": 30, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=7"}, {"@type": "Clip", "name": "二次関数での解析：κ から √κ へ", "startOffset": 30, "endOffset": 59, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=30"}, {"@type": "Clip", "name": "一般の関数と、確率的勾配での注意", "startOffset": 59, "endOffset": 87, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=59"}, {"@type": "Clip", "name": "例題", "startOffset": 87, "endOffset": 116, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=87"}, {"@type": "Clip", "name": "まとめ", "startOffset": 116, "endOffset": 145, "url": "https://pg-darksan.github.io/AI-lab/momentum/?t=116"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "モーメンタム", "item": "https://pg-darksan.github.io/AI-lab/momentum/"}]}]</script>
 </head>
 <body style="--accent:#fb923c" data-vid="momentum" data-s="最適化手法">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

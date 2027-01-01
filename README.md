@@ -2,7 +2,7 @@
 
 AI の技術を、図と計算で解説する動画のサイト。
 
-- 公開先: https://ai-lab.hisator-notebook.com/
+- 公開先: https://pg-darksan.github.io/AI-lab/
 - 内容: 解説動画 22 本
   - ニューラルネットワーク 14 本（ニューラルネットワーク、活性化関数、ソフトマックス、誤差逆伝播法、CNN、プーリング、AlexNet、残差接続、RNN、LSTM、GRU、ゲート機構、Attention、Transformer）
   - 最適化手法 8 本（SGD、モーメンタム、ネステロフ、AdaGrad、RMSprop、Adam、AdamW、学習率スケジュール）

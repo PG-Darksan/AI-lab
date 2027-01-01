@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLIPとは？ 画像と文章の対照学習で、ゼロショット分類する｜AIラボ</title>
 <meta name="description" content="画像と文章のペアを、N × N の類似度行列の対称な交差エントロピーで対照学習し、文章のプロンプトでゼロショット分類するモデル。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/clip/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/clip/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="CLIPとは？ 画像と文章の対照学習で、ゼロショット分類する｜AIラボ">
 <meta property="og:description" content="画像と文章のペアを、N × N の類似度行列の対称な交差エントロピーで対照学習し、文章のプロンプトでゼロショット分類するモデル。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/clip/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/clip.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/clip/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/clip.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/clip.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/clip.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "CLIP：画像と文章の対照学習で、ゼロショット分類する", "description": "画像と文章のペアを、N × N の類似度行列の対称な交差エントロピーで対照学習し、文章のプロンプトでゼロショット分類するモデル。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/clip.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M48S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/clip.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://ai-lab.hisator-notebook.com/clip/?t=0"}, {"@type": "Clip", "name": "類似度行列", "startOffset": 6, "endOffset": 34, "url": "https://ai-lab.hisator-notebook.com/clip/?t=6"}, {"@type": "Clip", "name": "InfoNCE と、対称な交差エントロピー", "startOffset": 34, "endOffset": 63, "url": "https://ai-lab.hisator-notebook.com/clip/?t=34"}, {"@type": "Clip", "name": "温度と、ゼロショット分類", "startOffset": 63, "endOffset": 98, "url": "https://ai-lab.hisator-notebook.com/clip/?t=63"}, {"@type": "Clip", "name": "例題", "startOffset": 98, "endOffset": 137, "url": "https://ai-lab.hisator-notebook.com/clip/?t=98"}, {"@type": "Clip", "name": "まとめ", "startOffset": 137, "endOffset": 163, "url": "https://ai-lab.hisator-notebook.com/clip/?t=137"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "CLIP", "item": "https://ai-lab.hisator-notebook.com/clip/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "CLIP：画像と文章の対照学習で、ゼロショット分類する", "description": "画像と文章のペアを、N × N の類似度行列の対称な交差エントロピーで対照学習し、文章のプロンプトでゼロショット分類するモデル。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/clip.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M48S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/clip.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=0"}, {"@type": "Clip", "name": "類似度行列", "startOffset": 6, "endOffset": 34, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=6"}, {"@type": "Clip", "name": "InfoNCE と、対称な交差エントロピー", "startOffset": 34, "endOffset": 63, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=34"}, {"@type": "Clip", "name": "温度と、ゼロショット分類", "startOffset": 63, "endOffset": 98, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=63"}, {"@type": "Clip", "name": "例題", "startOffset": 98, "endOffset": 137, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=98"}, {"@type": "Clip", "name": "まとめ", "startOffset": 137, "endOffset": 163, "url": "https://pg-darksan.github.io/AI-lab/clip/?t=137"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "CLIP", "item": "https://pg-darksan.github.io/AI-lab/clip/"}]}]</script>
 </head>
 <body style="--accent:#c084fc" data-vid="clip" data-s="大規模言語モデル">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

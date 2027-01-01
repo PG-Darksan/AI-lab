@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRUとは？ 更新ゲートで、前の状態と候補を補間する｜AIラボ</title>
 <meta name="description" content="更新ゲートで前の状態と候補を要素ごとに補間し、リセットゲートで候補が使う過去の量を決める RNN。パラメータは LSTM の 3/4。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/gru/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/gru/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="GRUとは？ 更新ゲートで、前の状態と候補を補間する｜AIラボ">
 <meta property="og:description" content="更新ゲートで前の状態と候補を要素ごとに補間し、リセットゲートで候補が使う過去の量を決める RNN。パラメータは LSTM の 3/4。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/gru/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/gru.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/gru/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/gru.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/gru.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/gru.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "GRU：更新ゲートで、前の状態と候補を補間する", "description": "更新ゲートで前の状態と候補を要素ごとに補間し、リセットゲートで候補が使う過去の量を決める RNN。パラメータは LSTM の 3/4。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/gru.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M52S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/gru.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://ai-lab.hisator-notebook.com/gru/?t=0"}, {"@type": "Clip", "name": "定義：更新ゲートとリセットゲート", "startOffset": 6, "endOffset": 41, "url": "https://ai-lab.hisator-notebook.com/gru/?t=6"}, {"@type": "Clip", "name": "LSTM との関係と、勾配の経路", "startOffset": 41, "endOffset": 75, "url": "https://ai-lab.hisator-notebook.com/gru/?t=41"}, {"@type": "Clip", "name": "パラメータ数と、実装上の違い", "startOffset": 75, "endOffset": 104, "url": "https://ai-lab.hisator-notebook.com/gru/?t=75"}, {"@type": "Clip", "name": "例題", "startOffset": 104, "endOffset": 136, "url": "https://ai-lab.hisator-notebook.com/gru/?t=104"}, {"@type": "Clip", "name": "まとめ", "startOffset": 136, "endOffset": 167, "url": "https://ai-lab.hisator-notebook.com/gru/?t=136"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "GRU", "item": "https://ai-lab.hisator-notebook.com/gru/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "GRU：更新ゲートで、前の状態と候補を補間する", "description": "更新ゲートで前の状態と候補を要素ごとに補間し、リセットゲートで候補が使う過去の量を決める RNN。パラメータは LSTM の 3/4。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/gru.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M52S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/gru.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=0"}, {"@type": "Clip", "name": "定義：更新ゲートとリセットゲート", "startOffset": 6, "endOffset": 41, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=6"}, {"@type": "Clip", "name": "LSTM との関係と、勾配の経路", "startOffset": 41, "endOffset": 75, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=41"}, {"@type": "Clip", "name": "パラメータ数と、実装上の違い", "startOffset": 75, "endOffset": 104, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=75"}, {"@type": "Clip", "name": "例題", "startOffset": 104, "endOffset": 136, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=104"}, {"@type": "Clip", "name": "まとめ", "startOffset": 136, "endOffset": 167, "url": "https://pg-darksan.github.io/AI-lab/gru/?t=136"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "GRU", "item": "https://pg-darksan.github.io/AI-lab/gru/"}]}]</script>
 </head>
 <body style="--accent:#22d3ee" data-vid="gru" data-s="系列モデルと埋め込み">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>誤差逆伝播法とは？ 計算グラフを逆向きにたどる、リバースモード自動微分｜AIラボ</title>
 <meta name="description" content="計算グラフを出力から入力へ逆順にたどり、随伴 ∂L/∂v を連鎖律で集める方法。全パラメータの勾配を、順伝播の定数倍の計算量で得る。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/backprop/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/backprop/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="誤差逆伝播法とは？ 計算グラフを逆向きにたどる、リバースモード自動微分｜AIラボ">
 <meta property="og:description" content="計算グラフを出力から入力へ逆順にたどり、随伴 ∂L/∂v を連鎖律で集める方法。全パラメータの勾配を、順伝播の定数倍の計算量で得る。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/backprop/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/backprop.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/backprop/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/backprop.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/backprop.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/backprop.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "誤差逆伝播法：計算グラフを逆向きにたどる、リバースモード自動微分", "description": "計算グラフを出力から入力へ逆順にたどり、随伴 ∂L/∂v を連鎖律で集める方法。全パラメータの勾配を、順伝播の定数倍の計算量で得る。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/backprop.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M56S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/backprop.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=0"}, {"@type": "Clip", "name": "計算グラフと、随伴（アジョイント）の漸化式", "startOffset": 7, "endOffset": 39, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=7"}, {"@type": "Clip", "name": "ヤコビ行列の積を、どちらの端から掛けるか", "startOffset": 39, "endOffset": 74, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=39"}, {"@type": "Clip", "name": "計算量は順伝播の定数倍、メモリは中間値の分", "startOffset": 74, "endOffset": 111, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=74"}, {"@type": "Clip", "name": "例題", "startOffset": 111, "endOffset": 145, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=111"}, {"@type": "Clip", "name": "まとめ", "startOffset": 145, "endOffset": 170, "url": "https://ai-lab.hisator-notebook.com/backprop/?t=145"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "誤差逆伝播法", "item": "https://ai-lab.hisator-notebook.com/backprop/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "誤差逆伝播法：計算グラフを逆向きにたどる、リバースモード自動微分", "description": "計算グラフを出力から入力へ逆順にたどり、随伴 ∂L/∂v を連鎖律で集める方法。全パラメータの勾配を、順伝播の定数倍の計算量で得る。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/backprop.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M56S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/backprop.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=0"}, {"@type": "Clip", "name": "計算グラフと、随伴（アジョイント）の漸化式", "startOffset": 7, "endOffset": 39, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=7"}, {"@type": "Clip", "name": "ヤコビ行列の積を、どちらの端から掛けるか", "startOffset": 39, "endOffset": 74, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=39"}, {"@type": "Clip", "name": "計算量は順伝播の定数倍、メモリは中間値の分", "startOffset": 74, "endOffset": 111, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=74"}, {"@type": "Clip", "name": "例題", "startOffset": 111, "endOffset": 145, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=111"}, {"@type": "Clip", "name": "まとめ", "startOffset": 145, "endOffset": 170, "url": "https://pg-darksan.github.io/AI-lab/backprop/?t=145"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "誤差逆伝播法", "item": "https://pg-darksan.github.io/AI-lab/backprop/"}]}]</script>
 </head>
 <body style="--accent:#fb923c" data-vid="backprop" data-s="ニューラルネットワークの基礎">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

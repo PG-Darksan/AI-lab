@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMSpropとは？ 勾配の二乗の指数移動平均で、尺度をそろえる｜AIラボ</title>
 <meta name="description" content="勾配の二乗の指数移動平均の平方根で、座標ごとに勾配を割る手法。AdaGrad の学習率が減り続ける問題を、忘却で解消した。記法・導出・計算の例を、約2分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/rmsprop/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/rmsprop/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="RMSpropとは？ 勾配の二乗の指数移動平均で、尺度をそろえる｜AIラボ">
 <meta property="og:description" content="勾配の二乗の指数移動平均の平方根で、座標ごとに勾配を割る手法。AdaGrad の学習率が減り続ける問題を、忘却で解消した。記法・導出・計算の例を、約2分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/rmsprop/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/rmsprop.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/rmsprop/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/rmsprop.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/rmsprop.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/rmsprop.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "RMSprop：勾配の二乗の指数移動平均で、尺度をそろえる", "description": "勾配の二乗の指数移動平均の平方根で、座標ごとに勾配を割る手法。AdaGrad の学習率が減り続ける問題を、忘却で解消した。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/rmsprop.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M15S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/rmsprop.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=0"}, {"@type": "Clip", "name": "AdaGrad の和を、指数移動平均に", "startOffset": 7, "endOffset": 31, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=7"}, {"@type": "Clip", "name": "何で割っているのか", "startOffset": 31, "endOffset": 55, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=31"}, {"@type": "Clip", "name": "理論上の問題と、既定値", "startOffset": 55, "endOffset": 76, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=55"}, {"@type": "Clip", "name": "例題", "startOffset": 76, "endOffset": 103, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=76"}, {"@type": "Clip", "name": "まとめ", "startOffset": 103, "endOffset": 130, "url": "https://ai-lab.hisator-notebook.com/rmsprop/?t=103"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "RMSprop", "item": "https://ai-lab.hisator-notebook.com/rmsprop/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "RMSprop：勾配の二乗の指数移動平均で、尺度をそろえる", "description": "勾配の二乗の指数移動平均の平方根で、座標ごとに勾配を割る手法。AdaGrad の学習率が減り続ける問題を、忘却で解消した。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/rmsprop.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M15S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/rmsprop.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=0"}, {"@type": "Clip", "name": "AdaGrad の和を、指数移動平均に", "startOffset": 7, "endOffset": 31, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=7"}, {"@type": "Clip", "name": "何で割っているのか", "startOffset": 31, "endOffset": 55, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=31"}, {"@type": "Clip", "name": "理論上の問題と、既定値", "startOffset": 55, "endOffset": 76, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=55"}, {"@type": "Clip", "name": "例題", "startOffset": 76, "endOffset": 103, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=76"}, {"@type": "Clip", "name": "まとめ", "startOffset": 103, "endOffset": 130, "url": "https://pg-darksan.github.io/AI-lab/rmsprop/?t=103"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "RMSprop", "item": "https://pg-darksan.github.io/AI-lab/rmsprop/"}]}]</script>
 </head>
 <body style="--accent:#60a5fa" data-vid="rmsprop" data-s="最適化手法">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LSTMとは？ セル状態の加法的な更新と、定誤差カルーセル｜AIラボ</title>
 <meta name="description" content="忘却・入力・出力のゲートで、セル状態を加法的に更新する RNN。セル経路のヤコビアンは diag(f) で、重み行列の積を含まない。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/lstm/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/lstm/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="LSTMとは？ セル状態の加法的な更新と、定誤差カルーセル｜AIラボ">
 <meta property="og:description" content="忘却・入力・出力のゲートで、セル状態を加法的に更新する RNN。セル経路のヤコビアンは diag(f) で、重み行列の積を含まない。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/lstm/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/lstm.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/lstm/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/lstm.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/lstm.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/lstm.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "LSTM：セル状態の加法的な更新と、定誤差カルーセル", "description": "忘却・入力・出力のゲートで、セル状態を加法的に更新する RNN。セル経路のヤコビアンは diag(f) で、重み行列の積を含まない。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/lstm.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M53S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/lstm.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=0"}, {"@type": "Clip", "name": "ゲートとセル状態の式", "startOffset": 7, "endOffset": 37, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=7"}, {"@type": "Clip", "name": "定誤差カルーセル：加法的な経路の勾配", "startOffset": 37, "endOffset": 69, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=37"}, {"@type": "Clip", "name": "忘却ゲートのバイアスと、パラメータ数", "startOffset": 69, "endOffset": 107, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=69"}, {"@type": "Clip", "name": "例題", "startOffset": 107, "endOffset": 142, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=107"}, {"@type": "Clip", "name": "まとめ", "startOffset": 142, "endOffset": 167, "url": "https://ai-lab.hisator-notebook.com/lstm/?t=142"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "LSTM", "item": "https://ai-lab.hisator-notebook.com/lstm/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "LSTM：セル状態の加法的な更新と、定誤差カルーセル", "description": "忘却・入力・出力のゲートで、セル状態を加法的に更新する RNN。セル経路のヤコビアンは diag(f) で、重み行列の積を含まない。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/lstm.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M53S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/lstm.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=0"}, {"@type": "Clip", "name": "ゲートとセル状態の式", "startOffset": 7, "endOffset": 37, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=7"}, {"@type": "Clip", "name": "定誤差カルーセル：加法的な経路の勾配", "startOffset": 37, "endOffset": 69, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=37"}, {"@type": "Clip", "name": "忘却ゲートのバイアスと、パラメータ数", "startOffset": 69, "endOffset": 107, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=69"}, {"@type": "Clip", "name": "例題", "startOffset": 107, "endOffset": 142, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=107"}, {"@type": "Clip", "name": "まとめ", "startOffset": 142, "endOffset": 167, "url": "https://pg-darksan.github.io/AI-lab/lstm/?t=142"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "LSTM", "item": "https://pg-darksan.github.io/AI-lab/lstm/"}]}]</script>
 </head>
 <body style="--accent:#bef264" data-vid="lstm" data-s="系列モデルと埋め込み">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

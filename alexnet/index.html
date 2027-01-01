@@ -6,7 +6,7 @@
 <title>AlexNetとは？ GPU で学習した 8層の CNN が、誤り率を大きく下げた｜AIラボ</title>
 <meta name="description" content="2012年の ILSVRC で top-5 誤り率 15.3% を出した 8層の CNN。
 ReLU・ドロップアウト・データ拡張・2 GPU 学習を組み合わせ、深層学習の流れを作った。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/alexnet/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/alexnet/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -16,18 +16,18 @@ ReLU・ドロップアウト・データ拡張・2 GPU 学習を組み合わせ�
 <meta property="og:title" content="AlexNetとは？ GPU で学習した 8層の CNN が、誤り率を大きく下げた｜AIラボ">
 <meta property="og:description" content="2012年の ILSVRC で top-5 誤り率 15.3% を出した 8層の CNN。
 ReLU・ドロップアウト・データ拡張・2 GPU 学習を組み合わせ、深層学習の流れを作った。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/alexnet/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/alexnet.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/alexnet/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/alexnet.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/alexnet.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/alexnet.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AlexNet：GPU で学習した 8層の CNN が、誤り率を大きく下げた", "description": "2012年の ILSVRC で top-5 誤り率 15.3% を出した 8層の CNN。\nReLU・ドロップアウト・データ拡張・2 GPU 学習を組み合わせ、深層学習の流れを作った。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/alexnet.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M57S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/alexnet.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=0"}, {"@type": "Clip", "name": "構成：5つの畳み込みと 3つの全結合、約 6100万パラメータ", "startOffset": 8, "endOffset": 42, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=8"}, {"@type": "Clip", "name": "ReLU・局所応答正規化・重なりのあるプーリング", "startOffset": 42, "endOffset": 69, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=42"}, {"@type": "Clip", "name": "過学習の対策と、ILSVRC 2012 の結果", "startOffset": 69, "endOffset": 101, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=69"}, {"@type": "Clip", "name": "例題", "startOffset": 101, "endOffset": 138, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=101"}, {"@type": "Clip", "name": "まとめ", "startOffset": 138, "endOffset": 172, "url": "https://ai-lab.hisator-notebook.com/alexnet/?t=138"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "AlexNet", "item": "https://ai-lab.hisator-notebook.com/alexnet/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AlexNet：GPU で学習した 8層の CNN が、誤り率を大きく下げた", "description": "2012年の ILSVRC で top-5 誤り率 15.3% を出した 8層の CNN。\nReLU・ドロップアウト・データ拡張・2 GPU 学習を組み合わせ、深層学習の流れを作った。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/alexnet.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M57S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/alexnet.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=0"}, {"@type": "Clip", "name": "構成：5つの畳み込みと 3つの全結合、約 6100万パラメータ", "startOffset": 8, "endOffset": 42, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=8"}, {"@type": "Clip", "name": "ReLU・局所応答正規化・重なりのあるプーリング", "startOffset": 42, "endOffset": 69, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=42"}, {"@type": "Clip", "name": "過学習の対策と、ILSVRC 2012 の結果", "startOffset": 69, "endOffset": 101, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=69"}, {"@type": "Clip", "name": "例題", "startOffset": 101, "endOffset": 138, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=101"}, {"@type": "Clip", "name": "まとめ", "startOffset": 138, "endOffset": 172, "url": "https://pg-darksan.github.io/AI-lab/alexnet/?t=138"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "AlexNet", "item": "https://pg-darksan.github.io/AI-lab/alexnet/"}]}]</script>
 </head>
 <body style="--accent:#fbbf24" data-vid="alexnet" data-s="ニューラルネットワークの基礎">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

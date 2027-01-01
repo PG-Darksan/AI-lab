@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>事前学習とは？ BERT のマスク言語モデルと、GPT の因果言語モデル｜AIラボ</title>
 <meta name="description" content="GPT は次トークン予測、BERT は 15% のマスク復元で事前学習する。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/pretraining/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/pretraining/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="事前学習とは？ BERT のマスク言語モデルと、GPT の因果言語モデル｜AIラボ">
 <meta property="og:description" content="GPT は次トークン予測、BERT は 15% のマスク復元で事前学習する。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/pretraining/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/pretraining.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/pretraining/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/pretraining.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/pretraining.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/pretraining.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "事前学習：BERT のマスク言語モデルと、GPT の因果言語モデル", "description": "GPT は次トークン予測、BERT は 15% のマスク復元で事前学習する。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/pretraining.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M46S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/pretraining.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=0"}, {"@type": "Clip", "name": "因果言語モデル（GPT）", "startOffset": 7, "endOffset": 38, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=7"}, {"@type": "Clip", "name": "マスク言語モデル（BERT）", "startOffset": 38, "endOffset": 75, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=38"}, {"@type": "Clip", "name": "パープレキシティ", "startOffset": 75, "endOffset": 106, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=75"}, {"@type": "Clip", "name": "例題", "startOffset": 106, "endOffset": 132, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=106"}, {"@type": "Clip", "name": "まとめ", "startOffset": 132, "endOffset": 161, "url": "https://ai-lab.hisator-notebook.com/pretraining/?t=132"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "事前学習", "item": "https://ai-lab.hisator-notebook.com/pretraining/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "事前学習：BERT のマスク言語モデルと、GPT の因果言語モデル", "description": "GPT は次トークン予測、BERT は 15% のマスク復元で事前学習する。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/pretraining.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M46S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/pretraining.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 7, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=0"}, {"@type": "Clip", "name": "因果言語モデル（GPT）", "startOffset": 7, "endOffset": 38, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=7"}, {"@type": "Clip", "name": "マスク言語モデル（BERT）", "startOffset": 38, "endOffset": 75, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=38"}, {"@type": "Clip", "name": "パープレキシティ", "startOffset": 75, "endOffset": 106, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=75"}, {"@type": "Clip", "name": "例題", "startOffset": 106, "endOffset": 132, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=106"}, {"@type": "Clip", "name": "まとめ", "startOffset": 132, "endOffset": 161, "url": "https://pg-darksan.github.io/AI-lab/pretraining/?t=132"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "事前学習", "item": "https://pg-darksan.github.io/AI-lab/pretraining/"}]}]</script>
 </head>
 <body style="--accent:#60a5fa" data-vid="pretraining" data-s="大規模言語モデル">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdamWとは？ L2 正則化と重み減衰は、適応的手法では一致しない｜AIラボ</title>
 <meta name="description" content="重み減衰を Adam の適応的なスケーリングから切り離し、すべての重みを同じ率で直接縮める手法。Adam では L2 と重み減衰が一致しない。記法・導出・計算の例を、約2分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/adamw/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/adamw/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="AdamWとは？ L2 正則化と重み減衰は、適応的手法では一致しない｜AIラボ">
 <meta property="og:description" content="重み減衰を Adam の適応的なスケーリングから切り離し、すべての重みを同じ率で直接縮める手法。Adam では L2 と重み減衰が一致しない。記法・導出・計算の例を、約2分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/adamw/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/adamw.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/adamw/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/adamw.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/adamw.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/adamw.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AdamW：L2 正則化と重み減衰は、適応的手法では一致しない", "description": "重み減衰を Adam の適応的なスケーリングから切り離し、すべての重みを同じ率で直接縮める手法。Adam では L2 と重み減衰が一致しない。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/adamw.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M14S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/adamw.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=0"}, {"@type": "Clip", "name": "SGD では、L2 と重み減衰は同じ", "startOffset": 8, "endOffset": 28, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=8"}, {"@type": "Clip", "name": "Adam では、L2 の効き方が座標ごとにゆがむ", "startOffset": 28, "endOffset": 51, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=28"}, {"@type": "Clip", "name": "効果と、実装での形", "startOffset": 51, "endOffset": 75, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=51"}, {"@type": "Clip", "name": "例題", "startOffset": 75, "endOffset": 105, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=75"}, {"@type": "Clip", "name": "まとめ", "startOffset": 105, "endOffset": 128, "url": "https://ai-lab.hisator-notebook.com/adamw/?t=105"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "AdamW", "item": "https://ai-lab.hisator-notebook.com/adamw/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "AdamW：L2 正則化と重み減衰は、適応的手法では一致しない", "description": "重み減衰を Adam の適応的なスケーリングから切り離し、すべての重みを同じ率で直接縮める手法。Adam では L2 と重み減衰が一致しない。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/adamw.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M14S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/adamw.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=0"}, {"@type": "Clip", "name": "SGD では、L2 と重み減衰は同じ", "startOffset": 8, "endOffset": 28, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=8"}, {"@type": "Clip", "name": "Adam では、L2 の効き方が座標ごとにゆがむ", "startOffset": 28, "endOffset": 51, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=28"}, {"@type": "Clip", "name": "効果と、実装での形", "startOffset": 51, "endOffset": 75, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=51"}, {"@type": "Clip", "name": "例題", "startOffset": 75, "endOffset": 105, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=75"}, {"@type": "Clip", "name": "まとめ", "startOffset": 105, "endOffset": 128, "url": "https://pg-darksan.github.io/AI-lab/adamw/?t=105"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "AdamW", "item": "https://pg-darksan.github.io/AI-lab/adamw/"}]}]</script>
 </head>
 <body style="--accent:#fb7185" data-vid="adamw" data-s="最適化手法">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

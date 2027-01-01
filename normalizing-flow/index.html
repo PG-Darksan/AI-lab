@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>正規化フローとは？ 可逆な変換で、厳密な尤度を計算する｜AIラボ</title>
 <meta name="description" content="可逆な変換と変数変換の公式で、厳密な対数尤度を最大化する生成モデル。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/normalizing-flow/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/normalizing-flow/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="正規化フローとは？ 可逆な変換で、厳密な尤度を計算する｜AIラボ">
 <meta property="og:description" content="可逆な変換と変数変換の公式で、厳密な対数尤度を最大化する生成モデル。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/normalizing-flow/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/normalizing-flow.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/normalizing-flow/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/normalizing-flow.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/normalizing-flow.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/normalizing-flow.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "正規化フロー：可逆な変換で、厳密な尤度を計算する", "description": "可逆な変換と変数変換の公式で、厳密な対数尤度を最大化する生成モデル。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/normalizing-flow.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M42S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/normalizing-flow.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=0"}, {"@type": "Clip", "name": "変数変換の公式", "startOffset": 6, "endOffset": 34, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=6"}, {"@type": "Clip", "name": "合成と、対数行列式の和", "startOffset": 34, "endOffset": 63, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=34"}, {"@type": "Clip", "name": "カップリング層（RealNVP）", "startOffset": 63, "endOffset": 97, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=63"}, {"@type": "Clip", "name": "例題", "startOffset": 97, "endOffset": 131, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=97"}, {"@type": "Clip", "name": "まとめ", "startOffset": 131, "endOffset": 156, "url": "https://ai-lab.hisator-notebook.com/normalizing-flow/?t=131"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "正規化フロー", "item": "https://ai-lab.hisator-notebook.com/normalizing-flow/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "正規化フロー：可逆な変換で、厳密な尤度を計算する", "description": "可逆な変換と変数変換の公式で、厳密な対数尤度を最大化する生成モデル。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/normalizing-flow.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M42S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/normalizing-flow.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 6, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=0"}, {"@type": "Clip", "name": "変数変換の公式", "startOffset": 6, "endOffset": 34, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=6"}, {"@type": "Clip", "name": "合成と、対数行列式の和", "startOffset": 34, "endOffset": 63, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=34"}, {"@type": "Clip", "name": "カップリング層（RealNVP）", "startOffset": 63, "endOffset": 97, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=63"}, {"@type": "Clip", "name": "例題", "startOffset": 97, "endOffset": 131, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=97"}, {"@type": "Clip", "name": "まとめ", "startOffset": 131, "endOffset": 156, "url": "https://pg-darksan.github.io/AI-lab/normalizing-flow/?t=131"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "正規化フロー", "item": "https://pg-darksan.github.io/AI-lab/normalizing-flow/"}]}]</script>
 </head>
 <body style="--accent:#bef264" data-vid="normalizing-flow" data-s="生成モデル">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

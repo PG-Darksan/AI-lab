@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>勾配消失・勾配爆発とは？ ヤコビアンの積が、深さで指数的に縮む・膨らむ｜AIラボ</title>
 <meta name="description" content="逆伝播の勾配はヤコビアンの積なので、各層の係数が 1 より小さいと指数的に消え、大きいと爆発する。記法・導出・計算の例を、約2分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/vanishing/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/vanishing/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="勾配消失・勾配爆発とは？ ヤコビアンの積が、深さで指数的に縮む・膨らむ｜AIラボ">
 <meta property="og:description" content="逆伝播の勾配はヤコビアンの積なので、各層の係数が 1 より小さいと指数的に消え、大きいと爆発する。記法・導出・計算の例を、約2分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/vanishing/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/vanishing.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/vanishing/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/vanishing.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/vanishing.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/vanishing.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "勾配消失・勾配爆発：ヤコビアンの積が、深さで指数的に縮む・膨らむ", "description": "逆伝播の勾配はヤコビアンの積なので、各層の係数が 1 より小さいと指数的に消え、大きいと爆発する。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/vanishing.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M26S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/vanishing.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=0"}, {"@type": "Clip", "name": "勾配はヤコビアンの積になる", "startOffset": 8, "endOffset": 41, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=8"}, {"@type": "Clip", "name": "シグモイドの導関数は 1/4 以下", "startOffset": 41, "endOffset": 67, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=41"}, {"@type": "Clip", "name": "対策：積が 0 にも無限大にもならない構造", "startOffset": 67, "endOffset": 94, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=67"}, {"@type": "Clip", "name": "例題", "startOffset": 94, "endOffset": 116, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=94"}, {"@type": "Clip", "name": "まとめ", "startOffset": 116, "endOffset": 140, "url": "https://ai-lab.hisator-notebook.com/vanishing/?t=116"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "勾配消失・勾配爆発", "item": "https://ai-lab.hisator-notebook.com/vanishing/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "勾配消失・勾配爆発：ヤコビアンの積が、深さで指数的に縮む・膨らむ", "description": "逆伝播の勾配はヤコビアンの積なので、各層の係数が 1 より小さいと指数的に消え、大きいと爆発する。記法・導出・計算の例を、約2分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/vanishing.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M26S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/vanishing.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 8, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=0"}, {"@type": "Clip", "name": "勾配はヤコビアンの積になる", "startOffset": 8, "endOffset": 41, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=8"}, {"@type": "Clip", "name": "シグモイドの導関数は 1/4 以下", "startOffset": 41, "endOffset": 67, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=41"}, {"@type": "Clip", "name": "対策：積が 0 にも無限大にもならない構造", "startOffset": 67, "endOffset": 94, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=67"}, {"@type": "Clip", "name": "例題", "startOffset": 94, "endOffset": 116, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=94"}, {"@type": "Clip", "name": "まとめ", "startOffset": 116, "endOffset": 140, "url": "https://pg-darksan.github.io/AI-lab/vanishing/?t=116"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "勾配消失・勾配爆発", "item": "https://pg-darksan.github.io/AI-lab/vanishing/"}]}]</script>
 </head>
 <body style="--accent:#fb7185" data-vid="vanishing" data-s="正規化と学習の安定化">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>

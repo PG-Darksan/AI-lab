@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GANとは？ 生成器と識別器のミニマックスゲーム｜AIラボ</title>
 <meta name="description" content="G は最適な D のもとで、p_data と p_g の JSD を最小化する。記法・導出・計算の例を、約3分の動画で解説。">
-<link rel="canonical" href="https://ai-lab.hisator-notebook.com/gan/">
+<link rel="canonical" href="https://pg-darksan.github.io/AI-lab/gan/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="theme-color" content="#0b1222">
@@ -14,18 +14,18 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:title" content="GANとは？ 生成器と識別器のミニマックスゲーム｜AIラボ">
 <meta property="og:description" content="G は最適な D のもとで、p_data と p_g の JSD を最小化する。記法・導出・計算の例を、約3分の動画で解説。">
-<meta property="og:url" content="https://ai-lab.hisator-notebook.com/gan/">
-<meta property="og:image" content="https://ai-lab.hisator-notebook.com/thumbs/gan.jpg">
+<meta property="og:url" content="https://pg-darksan.github.io/AI-lab/gan/">
+<meta property="og:image" content="https://pg-darksan.github.io/AI-lab/thumbs/gan.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
-<meta property="og:video" content="https://ai-lab.hisator-notebook.com/videos/gan.mp4">
+<meta property="og:video" content="https://pg-darksan.github.io/AI-lab/videos/gan.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/katex/katex.min.css">
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "GAN：生成器と識別器のミニマックスゲーム", "description": "G は最適な D のもとで、p_data と p_g の JSD を最小化する。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://ai-lab.hisator-notebook.com/thumbs/gan.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M38S", "contentUrl": "https://ai-lab.hisator-notebook.com/videos/gan.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 5, "url": "https://ai-lab.hisator-notebook.com/gan/?t=0"}, {"@type": "Clip", "name": "最適な識別器", "startOffset": 5, "endOffset": 34, "url": "https://ai-lab.hisator-notebook.com/gan/?t=5"}, {"@type": "Clip", "name": "ジェンセン・シャノン情報量との関係", "startOffset": 34, "endOffset": 61, "url": "https://ai-lab.hisator-notebook.com/gan/?t=34"}, {"@type": "Clip", "name": "勾配の飽和と、モード崩壊", "startOffset": 61, "endOffset": 93, "url": "https://ai-lab.hisator-notebook.com/gan/?t=61"}, {"@type": "Clip", "name": "例題", "startOffset": 93, "endOffset": 126, "url": "https://ai-lab.hisator-notebook.com/gan/?t=93"}, {"@type": "Clip", "name": "まとめ", "startOffset": 126, "endOffset": 153, "url": "https://ai-lab.hisator-notebook.com/gan/?t=126"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://ai-lab.hisator-notebook.com/"}, {"@type": "ListItem", "position": 2, "name": "GAN", "item": "https://ai-lab.hisator-notebook.com/gan/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoObject", "name": "GAN：生成器と識別器のミニマックスゲーム", "description": "G は最適な D のもとで、p_data と p_g の JSD を最小化する。記法・導出・計算の例を、約3分の動画で解説。", "thumbnailUrl": ["https://pg-darksan.github.io/AI-lab/thumbs/gan.jpg"], "uploadDate": "2026-12-30T18:00:00+09:00", "duration": "PT2M38S", "contentUrl": "https://pg-darksan.github.io/AI-lab/videos/gan.mp4", "inLanguage": "ja", "hasPart": [{"@type": "Clip", "name": "はじめに", "startOffset": 0, "endOffset": 5, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=0"}, {"@type": "Clip", "name": "最適な識別器", "startOffset": 5, "endOffset": 34, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=5"}, {"@type": "Clip", "name": "ジェンセン・シャノン情報量との関係", "startOffset": 34, "endOffset": 61, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=34"}, {"@type": "Clip", "name": "勾配の飽和と、モード崩壊", "startOffset": 61, "endOffset": 93, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=61"}, {"@type": "Clip", "name": "例題", "startOffset": 93, "endOffset": 126, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=93"}, {"@type": "Clip", "name": "まとめ", "startOffset": 126, "endOffset": 153, "url": "https://pg-darksan.github.io/AI-lab/gan/?t=126"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AIラボ", "item": "https://pg-darksan.github.io/AI-lab/"}, {"@type": "ListItem", "position": 2, "name": "GAN", "item": "https://pg-darksan.github.io/AI-lab/gan/"}]}]</script>
 </head>
 <body style="--accent:#fb7185" data-vid="gan" data-s="生成モデル">
 <header class="top"><a class="brand" href="../"><img src="../favicon.svg" width="32" height="32" alt="">AIラボ</a><span class="tagline">機械学習の技術を、式と導出で</span></header>
