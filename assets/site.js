@@ -115,4 +115,109 @@
     sec.addEventListener('keydown', e => { if (e.key === 'Escape' && sec.classList.contains('sorting')) { setMode(false); sort.focus(); } });
   });
   paint(); hideNow();
+
+  // まとめてダウンロード: 全動画を 1 つの ZIP (無圧縮。 mp4 はもう圧縮済み) にする。
+  // 保存先を選べるブラウザ (Chrome・Edge) は選んだファイルへ順に書き、 ほかはブラウザの中で組み立ててから保存する
+  const tools = document.querySelector('.tools');
+  if (tools && window.fetch && window.TextEncoder) {
+    const ZIP = 'AIラボ_全動画', FILE = 'ai-lab-videos.zip', n = items().length; // 保存名は英数字 (日本語だと名前を捨てるブラウザがあるため)。 中のフォルダ名は日本語
+    const btn = document.createElement('button'); btn.type = 'button'; btn.id = 'dlAll';
+    const st = document.createElement('span'); st.className = 'dlst'; st.hidden = true;
+    const bar = document.createElement('progress'); bar.max = 1; bar.value = 0; bar.setAttribute('aria-label', 'ダウンロードの進み具合');
+    const msg = document.createElement('span'); st.append(bar, msg);
+    const idle = () => { btn.textContent = `全${n}本をまとめてダウンロード（ZIP）`; btn.classList.remove('on'); };
+    idle(); tools.insertBefore(st, tools.querySelector('.hint')); tools.insertBefore(btn, st);
+
+    const mb = x => `${(x / 1048576).toFixed(x < 10485760 ? 1 : 0)}MB`;
+    const pad = i => String(i).padStart(2, '0');
+    const clean = s => s.replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').trim();
+    let T = null; // CRC32 の表 (押されたときに作る)
+    const crc32 = (c, b) => { for (let i = 0; i < b.length; i++) c = T[(c ^ b[i]) & 255] ^ (c >>> 8); return c; };
+    // 1 本を取ってきて、 CRC と大きさを数えながら Blob にする
+    const get = async (it, signal, onBytes) => {
+      const r = await fetch(it.url, { signal });
+      if (!r.ok) throw new Error(`${it.id} (HTTP ${r.status})`);
+      const chunks = []; let c = -1, size = 0;
+      const eat = b => { c = crc32(c, b); size += b.length; chunks.push(b); onBytes(b.length); };
+      if (r.body && r.body.getReader) { const rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; eat(value); } }
+      else eat(new Uint8Array(await r.arrayBuffer()));
+      return { blob: new Blob(chunks), crc: (c ^ -1) >>> 0, size };
+    };
+
+    let run = null, url = null;
+    const guard = e => { e.preventDefault(); e.returnValue = ''; };
+    btn.addEventListener('click', async () => {
+      if (run) { run.abort(); return; }
+      const list = secs.flatMap((sec, si) => [...sec.querySelectorAll('li[data-v]')].map((li, i) => {
+        const id = li.dataset.v, t = li.querySelector('.card strong');
+        return { id, url: `./videos/${encodeURIComponent(id)}.mp4`, name: `${ZIP}/${pad(si + 1)}_${clean(sec.dataset.s || '')}/${pad(i + 1)}_${clean(t ? t.textContent : id) || id}.mp4` };
+      }));
+      // 保存先を先に選ぶ (ボタンを押した直後でないと開けないため)。 選べないブラウザや、 開けなかったときは組み立てて保存する
+      let file = null;
+      if (window.showSaveFilePicker) {
+        try { file = await (await showSaveFilePicker({ suggestedName: FILE, types: [{ description: 'ZIP', accept: { 'application/zip': ['.zip'] } }] })).createWritable(); }
+        catch (e) { if (e.name === 'AbortError') return; file = null; }
+      }
+      const ctrl = run = new AbortController(), signal = ctrl.signal;
+      btn.textContent = 'ダウンロードを中止'; btn.classList.add('on'); st.hidden = false; bar.removeAttribute('value'); msg.textContent = '大きさを確かめています…';
+      addEventListener('beforeunload', guard);
+      let got = 0, total = 0, done = 0, drawn = false;
+      const draw = () => { drawn = false; if (run !== ctrl) return; if (total) bar.value = Math.min(got / total, 1); else bar.value = done / list.length; msg.textContent = `ダウンロード中 ${done}/${list.length}本 · ${mb(got)}${total ? ` / ${mb(total)}` : ''}`; };
+      const onBytes = k => { got += k; if (!drawn) { drawn = true; requestAnimationFrame(draw); } };
+      try {
+        const sizes = await Promise.all(list.map(it => fetch(it.url, { method: 'HEAD', signal }).then(r => +r.headers.get('content-length') || 0, () => 0)));
+        if (signal.aborted) throw new DOMException('', 'AbortError');
+        if (sizes.every(x => x > 0)) total = sizes.reduce((a, b) => a + b, 0);
+        if (!file && !confirm(`全${list.length}本の動画${total ? `（合計 ${mb(total)}）` : ''}を、1つの ZIP ファイルにまとめてダウンロードします。\n通信量が多いので、Wi-Fi などでの利用をおすすめします。`)) throw new DOMException('', 'AbortError');
+        if (!T) { T = new Int32Array(256); for (let k = 0; k < 256; k++) { let c = k; for (let j = 0; j < 8; j++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; T[k] = c; } }
+        draw();
+        const now = new Date(), tm = now.getHours() << 11 | now.getMinutes() << 5 | now.getSeconds() >> 1;
+        const dt = (Math.max(now.getFullYear(), 1980) - 1980) << 9 | (now.getMonth() + 1) << 5 | now.getDate();
+        const enc = new TextEncoder(), parts = [], cds = [];
+        const put = async ps => { if (file) await file.write(new Blob(ps)); else parts.push(...ps); };
+        let off = 0;
+        // 3 本ずつ先に取りに行き、 ZIP には一覧の順に入れる
+        const q = []; let k = 0;
+        const next = () => { if (k < list.length) { const p = get(list[k++], signal, onBytes); p.catch(() => {}); q.push(p); } };
+        for (let j = 0; j < 3; j++) next();
+        for (const it of list) {
+          const d = await q.shift(); next();
+          const nm = enc.encode(it.name);
+          if (off + 30 + nm.length + d.size > 0xFFFFFFFF) throw new Error('ZIP が 4GB を超えるため、まとめられません');
+          // ローカルファイルヘッダ (フラグ 0x0800 = 名前は UTF-8)
+          const h = new DataView(new ArrayBuffer(30));
+          h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+          h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, d.crc, true); h.setUint32(18, d.size, true); h.setUint32(22, d.size, true);
+          h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+          await put([h, nm, d.blob]);
+          // セントラルディレクトリの項目
+          const c = new DataView(new ArrayBuffer(46));
+          c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+          c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, d.crc, true); c.setUint32(20, d.size, true); c.setUint32(24, d.size, true);
+          c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+          cds.push(c, nm);
+          off += 30 + nm.length + d.size; done++; draw();
+        }
+        const cdSize = cds.reduce((a, x) => a + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+        e.setUint32(0, 0x06054b50, true); e.setUint16(8, list.length, true); e.setUint16(10, list.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+        await put([...cds, e]);
+        if (file) { await file.close(); file = null; msg.textContent = `保存しました（${list.length}本 · ${mb(off + cdSize + 22)}）`; }
+        else {
+          if (url) URL.revokeObjectURL(url);
+          const u = url = URL.createObjectURL(new Blob(parts, { type: 'application/zip' }));
+          const a = document.createElement('a'); a.href = u; a.download = FILE; document.body.append(a); a.click(); a.remove();
+          setTimeout(() => { URL.revokeObjectURL(u); if (url === u) url = null; }, 600000);
+          msg.textContent = `ZIP ができました（${list.length}本 · ${mb(off + cdSize + 22)}）。保存先はブラウザのダウンロード一覧で確かめられます`;
+        }
+        bar.value = 1;
+      } catch (e) {
+        ctrl.abort();
+        if (file) { try { await file.abort(); } catch {} }
+        const stop = e && e.name === 'AbortError';
+        bar.value = 0; msg.textContent = stop ? 'ダウンロードを中止しました' : `ダウンロードに失敗しました（${e && e.message || e}）。通信を確かめて、もう一度お試しください`;
+      } finally {
+        run = null; idle(); removeEventListener('beforeunload', guard);
+      }
+    });
+  }
 })();

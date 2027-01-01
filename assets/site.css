@@ -117,3 +117,10 @@ body.hide-seen li.seen { display: none; }
   .formula { font-size: 1.1em; }
   .steps li { font-size: 1em; }
 }
+#dlAll { border-color: var(--accent); color: var(--accent); }
+#dlAll:hover { background: var(--accent); color: #0b1222; }
+#dlAll.on { border-color: #f87171; color: #fca5a5; }
+#dlAll.on:hover { background: #f87171; color: #0b1222; }
+.tools .dlst { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.tools .dlst[hidden] { display: none; }
+.tools .dlst progress { width: 120px; height: 8px; accent-color: var(--accent); }
